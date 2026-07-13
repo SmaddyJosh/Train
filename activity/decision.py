@@ -24,11 +24,17 @@ df["Pass"] =le_Pass.fit_transform((df["Pass"]))
 x=df.drop("Pass",axis=1)
 y=df["Pass"]
 
-model=DecisionTreeClassifier(random_state=42)
-model.fit(x,y)
+model=DecisionTreeClassifier()
+x_train, x_test, y_train, y_test = train_test_split(
+    x,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+model.fit(x_train,y_train)
 
 new_student= [[4,2,1]]
 
-prediction=model.predict(new_student)
+prediction=model.predict(x_test)
 result=le_Pass.inverse_transform(prediction)
 print(result)
